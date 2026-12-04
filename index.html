@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chekina Fossie | Portfolio Cybersécurité</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #263248;
+    line-height: 1.7;
+}
+
+header {
+    background: #101c35;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #42d6e8;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #42d6e8;
+}
+
+.accueil {
+    min-height: 450px;
+    padding: 100px 10%;
+    background: linear-gradient(135deg, #101c35, #123e60);
+    color: white;
+    text-align: center;
+}
+
+.accueil h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.accueil h2 {
+    color: #42d6e8;
+    margin-bottom: 20px;
+}
+
+.accueil p {
+    max-width: 750px;
+    margin: auto;
+}
+
+.bouton {
+    display: inline-block;
+    background: #08a9c5;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    margin-top: 25px;
+}
+
+.bouton:hover {
+    background: #087c9c;
+}
+
+section {
+    padding: 65px 10%;
+    scroll-margin-top: 85px;
+}
+
+section h2 {
+    color: #087c9c;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.carte {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.carte h3 {
+    color: #123e60;
+    margin-bottom: 10px;
+}
+
+.carte p, .carte li {
+    margin-bottom: 8px;
+}
+
+.carte ul {
+    padding-left: 22px;
+}
+
+.date {
+    color: #08a9c5;
+    font-weight: bold;
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.competence {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 4px solid #08a9c5;
+}
+
+.competence h3 {
+    color: #123e60;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #101c35;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer span {
+    color: #42d6e8;
+}
+
+@media(max-width: 650px) {
+    header {
+        gap: 15px;
+    }
+
+    .accueil h1 {
+        font-size: 30px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header>
+    <div class="logo">CHEKINA FOSSIE</div>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#formation">Formation</a>
+        <a href="#experiences">Expériences</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#engagement">Engagement</a>
+        <a href="#projet">Objectif</a>
+    </nav>
+</header>
+
+<!-- ACCUEIL -->
+
+<div class="accueil" id="accueil">
+
+    <h1>Bienvenue sur mon portfolio</h1>
+
+    <h2>Étudiante ingénieure en cybersécurité</h2>
+
+    <p>
+        Je suis Chekina Fossie, étudiante en cycle ingénieur
+        à l'ESAIP à Angers. Passionnée par l'informatique,
+        les réseaux et la cybersécurité, je souhaite développer
+        mes compétences dans la protection des systèmes
+        et des infrastructures informatiques.
+    </p>
+
+    <a href="#formation" class="bouton">
+        Découvrir mon parcours
+    </a>
+
+</div>
+
+<!-- FORMATION -->
+
+<section id="formation">
+
+    <h2>🎓 Mon parcours de formation</h2>
+
+    <div class="carte">
+        <h3>Cycle ingénieur en cybersécurité</h3>
+        <p class="date">2025 – 2028</p>
+        <p><strong>ESAIP – Angers, France</strong></p>
+        <ul>
+            <li>Réseaux informatiques et protocoles</li>
+            <li>Développement web et sécurité informatique</li>
+            <li>Programmation orientée objet</li>
+            <li>Gestion de projet informatique</li>
+        </ul>
+    </div>
+
+    <div class="carte">
+        <h3>Licence en Génie Informatique</h3>
+        <p class="date">2022 – 2025</p>
+        <p><strong>UPAC – Yaoundé, Cameroun</strong></p>
+        <ul>
+            <li>Bases de données</li>
+            <li>Sécurité informatique</li>
+            <li>Architecture des systèmes informatiques</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- EXPERIENCES -->
+
+<section id="experiences">
+
+    <h2>💼 Mes expériences professionnelles</h2>
+
+    <div class="carte">
+        <h3>Développeuse web et sécurité – Stage</h3>
+        <p class="date">Juin 2025 – Août 2025</p>
+        <p><strong>ALSHADOWS Technologies – Yaoundé, Cameroun</strong></p>
+        <ul>
+            <li>Participation à la mise en place de stratégies de sécurité applicative.</li>
+            <li>Suivi de la sécurité de l'application.</li>
+            <li>Implémentation de mécanismes de sécurité : chiffrement AES-256 et hachage.</li>
+            <li>Intégration biométrique avec Python.</li>
+            <li>Gestion du projet selon la méthodologie Scrum : sprints, réunions et suivi des tâches.</li>
+        </ul>
+    </div>
+
+    <div class="carte">
+        <h3>Sécurité réseau et IoT – Stage</h3>
+        <p class="date">Juillet 2024 – Septembre 2024</p>
+        <p><strong>AFEC Cameroun – Yaoundé</strong></p>
+        <ul>
+            <li>Contribution à la sécurisation et à la disponibilité des infrastructures réseau.</li>
+            <li>Application des politiques de sécurité sur les environnements réseau.</li>
+            <li>Participation à des projets IoT avec intégration des contraintes de sécurité.</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- COMPETENCES -->
+
+<section id="competences">
+
+    <h2>💻 Mes compétences techniques</h2>
+
+    <div class="grille">
+
+        <div class="competence">
+            <h3>🔐 Cybersécurité</h3>
+            <p>
+                Politiques de sécurité, analyse de vulnérabilités,
+                identification de failles d'authentification,
+                analyse des incidents et rédaction de rapports techniques.
+            </p>
+            <p>Wazuh, Snort, MITRE ATT&CK, TryHackMe.</p>
+        </div>
+
+        <div class="competence">
+            <h3>🖥️ Systèmes</h3>
+            <p>
+                Linux et Debian : administration serveur
+                et scripting Bash.
+            </p>
+            <p>Windows : configuration réseau et gestion des utilisateurs.</p>
+        </div>
+
+        <div class="competence">
+            <h3>🌐 Réseaux</h3>
+            <p>
+                TCP/IP, VLAN, routage, switching,
+                DHCP, DNS et notions de pare-feu.
+            </p>
+        </div>
+
+        <div class="competence">
+            <h3>⌨️ Programmation</h3>
+            <p>Python et Bash.</p>
+        </div>
+
+        <div class="competence">
+            <h3>📊 Gestion de projet</h3>
+            <p>Méthodologie Agile Scrum, organisation et suivi des tâches.</p>
+        </div>
+
+        <div class="competence">
+            <h3>🤝 Qualités personnelles</h3>
+            <p>
+                Rigueur, organisation, curiosité technologique,
+                esprit d'équipe et aisance rédactionnelle et orale.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJETS -->
+
+<section id="projets">
+
+    <h2>🚀 Mes projets académiques</h2>
+
+    <div class="carte">
+        <h3>1. Administration Linux sous Debian</h3>
+        <p>
+            Déploiement d'un environnement multi-sites
+            avec gestion des services réseau et documentation
+            des configurations.
+        </p>
+    </div>
+
+    <div class="carte">
+        <h3>2. Application de gestion hospitalière avec identification biométrique</h3>
+        <p>
+            Développement d'une solution complète intégrant
+            la configuration d'un capteur d'empreinte digitale
+            via Python.
+        </p>
+    </div>
+
+    <div class="carte">
+        <h3>3. Analyse de vulnérabilités réseau</h3>
+        <p>
+            Analyse de vulnérabilités réseau et identification
+            de failles d'authentification via capture et analyse
+            de trafic avec Wireshark.
+        </p>
+    </div>
+
+</section>
+
+<!-- ENGAGEMENT -->
+
+<section id="engagement">
+
+    <h2>🌍 Mon engagement associatif</h2>
+
+    <div class="carte">
+        <h3>Bénévole – Association PHILODOME</h3>
+        <p class="date">Janvier 2026 – Angers, France</p>
+        <ul>
+            <li>Collecte, tri et sélection des articles donnés par des particuliers.</li>
+            <li>Nettoyage, préparation et mise en rayon des produits.</li>
+            <li>Participation à l'organisation de l'espace de vente.</li>
+            <li>Travail en équipe.</li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- PROJET PROFESSIONNEL -->
+
+<section id="projet">
+
+    <h2>🎯 Mon projet professionnel</h2>
+
+    <div class="carte">
+        <p>
+            Mon objectif est de poursuivre mon évolution
+            dans le domaine de la cybersécurité, en particulier
+            dans la sécurité des infrastructures informatiques
+            et des réseaux.
+        </p>
+
+        <p>
+            Je souhaite approfondir mes connaissances en
+            analyse de vulnérabilités, application des politiques
+            de sécurité, détection des incidents et suivi
+            des plans de remédiation.
+        </p>
+
+        <p>
+            À travers ma formation et mes expériences,
+            je souhaite devenir une professionnelle capable
+            de contribuer à la protection des systèmes
+            d'information.
+        </p>
+    </div>
+
+</section>
+
+<!-- LANGUES ET CENTRES D'INTERET -->
+
+<section id="informations">
+
+    <h2>🌟 Langues et centres d'intérêt</h2>
+
+    <div class="grille">
+
+        <div class="carte">
+            <h3>Langues</h3>
+            <ul>
+                <li>Français : langue maternelle</li>
+                <li>Anglais : niveau B2</li>
+            </ul>
+        </div>
+
+        <div class="carte">
+            <h3>Centres d'intérêt</h3>
+            <ul>
+                <li>Lecture</li>
+                <li>Sport</li>
+                <li>Musique</li>
+                <li>Voyages</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PIED DE PAGE -->
+
+<footer>
+    <p>Portfolio professionnel de <span>Chekina Fossie</span></p>
+    <p>Étudiante ingénieure en cybersécurité – ESAIP</p>
+    <p>© 2026 – Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
