@@ -1,1 +1,312 @@
 
+/* =========================================
+   PHOTO D'ACCUEIL ET ANIMATIONS
+========================================= */
+
+/* ACCUEIL EN DEUX COLONNES */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding: 80px 10%;
+    text-align: left;
+    overflow: hidden;
+
+    background: linear-gradient(
+        -45deg,
+        #E9D5FF,
+        #C084FC,
+        #818CF8,
+        #E9D5FF
+    );
+
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 650px;
+    animation: slideFromLeft 1s ease both;
+}
+
+.hero h1 {
+    animation: textAppear 1.2s ease both;
+}
+
+.hero h2 {
+    margin-bottom: 20px;
+    animation: textAppear 1.5s ease both;
+}
+
+.hero .description {
+    margin: 0;
+    animation: textAppear 1.8s ease both;
+}
+
+/* CADRE DE LA PHOTO */
+
+.photo-container {
+    flex: 0 0 320px;
+    text-align: center;
+    position: relative;
+    animation: slideFromRight 1.2s ease both;
+}
+
+.photo-frame {
+    width: 290px;
+    height: 360px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    padding: 7px;
+    border-radius: 48% 48% 25px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #7025B5,
+        #C026D3,
+        #2457E8
+    );
+
+    box-shadow: 0 15px 40px rgba(112, 37, 181, 0.3);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 48% 48% 20px 20px;
+    display: block;
+}
+
+/* DECORATION DERRIERE LA PHOTO */
+
+.photo-decoration {
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    border: 3px solid #9333EA;
+    border-radius: 50%;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: rotateDecoration 15s linear infinite;
+}
+
+.photo-caption {
+    margin-top: 25px;
+    color: #581C87;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.photo-caption span {
+    color: #C026D3;
+    font-size: 20px;
+}
+
+/* PETITES ETIQUETTES */
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.hero-tags span {
+    background: rgba(255,255,255,0.65);
+    color: #7025B5;
+    border: 1px solid rgba(112,37,181,0.2);
+    padding: 7px 15px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-tags span:hover {
+    background: #9333EA;
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+/* Dégradé animé */
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Apparition depuis la gauche */
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apparition depuis la droite */
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Apparition du texte */
+
+@keyframes textAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Photo flottante */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Cercle décoratif */
+
+@keyframes rotateDecoration {
+    from {
+        transform: translateX(-50%) rotate(0deg);
+    }
+
+    to {
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+/* Animation des cartes au survol */
+
+.skill-card,
+.project-card,
+.card {
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.skill-card:hover,
+.project-card:hover,
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(112,37,181,0.16);
+}
+
+/* Animation des boutons */
+
+.btn-primary,
+.btn-secondary,
+.footer-link {
+    transition: all 0.35s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover,
+.footer-link:hover {
+    transform: translateY(-5px) scale(1.03);
+}
+
+/* =========================================
+   VERSION TELEPHONE
+========================================= */
+
+@media screen and (max-width: 900px) {
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 65px 6%;
+        gap: 35px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero .description {
+        margin: auto;
+    }
+
+    .hero-buttons,
+    .hero-tags {
+        justify-content: center;
+    }
+
+    .photo-container {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .photo-frame {
+        width: 240px;
+        height: 300px;
+    }
+
+    .photo-decoration {
+        width: 260px;
+        height: 260px;
+    }
+}
+
+/* Respect des préférences d'accessibilité */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
