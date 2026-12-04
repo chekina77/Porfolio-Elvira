@@ -13,9 +13,9 @@
 :root {
     --blanc: #FFFFFF;
 
-    --lilas-brume: #F8F5FE;     /* fond des sections alternées */
-    --lilas-pale: #EFE7FC;      /* étiquettes, surfaces douces */
-    --lilas: #DCCDF8;           /* bordures, décorations */
+    --lilas-brume: #F1E9FD;     /* fond des sections */
+    --lilas-pale: #E4D6FA;      /* sections alternées, étiquettes */
+    --lilas: #D2BEF4;           /* bordures, décorations */
     --lilas-moyen: #B79BEA;     /* accents légers */
 
     --violet: #7447C4;          /* accent principal */
@@ -23,7 +23,7 @@
     --encre: #3A2E55;           /* texte courant */
     --encre-douce: #6E6389;     /* texte secondaire */
 
-    --fond: #FFFFFF;
+    --fond: #F1E9FD;
     --ombre: 0 8px 28px rgba(116, 71, 196, 0.08);
     --ombre-hover: 0 12px 34px rgba(116, 71, 196, 0.14);
 
@@ -146,7 +146,7 @@ nav a:hover {
 
     background:
         radial-gradient(circle at 85% 20%, var(--lilas-pale) 0%, transparent 55%),
-        linear-gradient(180deg, var(--lilas-brume) 0%, var(--blanc) 100%);
+        linear-gradient(180deg, #F7F1FF 0%, var(--lilas-brume) 100%);
 
     overflow: hidden;
 }
@@ -342,11 +342,11 @@ nav a:hover {
 
 .section {
     padding: 85px 10%;
-    background: var(--blanc);
+    background: var(--lilas-brume);
 }
 
 .section.alternate {
-    background: var(--lilas-brume);
+    background: var(--lilas-pale);
 }
 
 .section-heading {
@@ -441,7 +441,7 @@ nav a:hover {
 .date {
     display: inline-block;
 
-    background: var(--lilas-pale);
+    background: var(--lilas-brume);
     color: var(--violet-fonce);
 
     padding: 3px 14px;
@@ -533,7 +533,7 @@ nav a:hover {
     align-items: center;
     justify-content: center;
 
-    background: var(--lilas-pale);
+    background: var(--lilas-brume);
     border-radius: 16px;
 
     font-size: 28px;
@@ -567,7 +567,7 @@ nav a:hover {
 }
 
 .tags span {
-    background: var(--lilas-pale);
+    background: var(--lilas-brume);
     color: var(--violet-fonce);
 
     padding: 5px 13px;
@@ -643,7 +643,7 @@ nav a:hover {
    ================================================== */
 
 footer {
-    background: var(--lilas-pale);
+    background: #D9C7F6;
     color: var(--violet-fonce);
 
     text-align: center;
