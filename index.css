@@ -1,8 +1,9 @@
-
 /* ==================================================
    PORTFOLIO CHEKINA FOSSIE
-   THEME : VIOLET - MAUVE - FUCHSIA - BLEU
+   THEME : VIOLET PALE ET BLANC
    ================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap');
 
 
 /* ==================================================
@@ -10,19 +11,24 @@
    ================================================== */
 
 :root {
-    --violet: #7025B5;
-    --mauve: #9333EA;
-    --fuchsia: #C026D3;
-    --bleu: #2457E8;
-
-    --violet-dark: #43136F;
-    --violet-light: #E9D5FF;
-
-    --fond: #F8F3FF;
     --blanc: #FFFFFF;
-    --texte: #38264C;
 
-    --ombre: 0 10px 30px rgba(112, 37, 181, 0.12);
+    --lilas-brume: #F8F5FE;     /* fond des sections alternées */
+    --lilas-pale: #EFE7FC;      /* étiquettes, surfaces douces */
+    --lilas: #DCCDF8;           /* bordures, décorations */
+    --lilas-moyen: #B79BEA;     /* accents légers */
+
+    --violet: #7447C4;          /* accent principal */
+    --violet-fonce: #4A2B8C;    /* titres */
+    --encre: #3A2E55;           /* texte courant */
+    --encre-douce: #6E6389;     /* texte secondaire */
+
+    --fond: #FFFFFF;
+    --ombre: 0 8px 28px rgba(116, 71, 196, 0.08);
+    --ombre-hover: 0 12px 34px rgba(116, 71, 196, 0.14);
+
+    --police-titre: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --police-texte: 'DM Sans', 'Segoe UI', Arial, sans-serif;
 }
 
 
@@ -34,13 +40,17 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: var(--police-texte);
     background: var(--fond);
-    color: var(--texte);
+    color: var(--encre);
     line-height: 1.7;
     overflow-x: hidden;
 }
@@ -53,66 +63,70 @@ img {
     max-width: 100%;
 }
 
+:focus-visible {
+    outline: 3px solid var(--violet);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
 
 /* ==================================================
    3. BARRE DE NAVIGATION
    ================================================== */
 
 header {
-    background: linear-gradient(
-        110deg,
-        var(--violet-dark),
-        var(--mauve),
-        var(--bleu)
-    );
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
 
-    padding: 20px 7%;
+    padding: 16px 7%;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 16px;
 
     position: sticky;
     top: 0;
     z-index: 1000;
 
-    box-shadow: 0 4px 20px rgba(67, 19, 111, 0.2);
+    border-bottom: 1px solid var(--lilas);
 }
 
 .logo {
-    color: white;
-    font-size: 22px;
-    font-weight: 800;
+    font-family: var(--police-titre);
+    color: var(--violet-fonce);
+    font-size: 21px;
+    font-weight: 700;
     letter-spacing: 1.5px;
-    transition: 0.3s;
+    transition: color 0.3s;
 }
 
 .logo:hover {
-    color: #F0ABFC;
+    color: var(--violet);
 }
 
 nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
 }
 
 nav a {
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
+    color: var(--encre);
+    font-size: 14px;
+    font-weight: 500;
 
-    padding: 8px 12px;
+    padding: 8px 14px;
     border-radius: 25px;
 
-    transition: all 0.3s ease;
+    transition: background 0.25s, color 0.25s;
 }
 
 nav a:hover {
-    background: var(--fuchsia);
-    transform: translateY(-3px);
+    background: var(--lilas-pale);
+    color: var(--violet-fonce);
 }
 
 
@@ -121,26 +135,18 @@ nav a:hover {
    ================================================== */
 
 .hero {
-    min-height: 620px;
+    min-height: 640px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
     gap: 50px;
-    padding: 85px 10%;
+    padding: 90px 10%;
 
-    background: linear-gradient(
-        -45deg,
-        #E9D5FF,
-        #C084FC,
-        #818CF8,
-        #E9D5FF
-    );
-
-    background-size: 300% 300%;
-
-    animation: gradientMove 10s ease infinite;
+    background:
+        radial-gradient(circle at 85% 20%, var(--lilas-pale) 0%, transparent 55%),
+        linear-gradient(180deg, var(--lilas-brume) 0%, var(--blanc) 100%);
 
     overflow: hidden;
 }
@@ -149,42 +155,39 @@ nav a:hover {
     flex: 1;
     max-width: 650px;
 
-    animation: slideFromLeft 1s ease both;
+    animation: apparition 0.9s ease both;
 }
 
 .sous-titre {
-    color: var(--violet-dark);
-    font-weight: 800;
+    color: var(--violet);
+    font-weight: 700;
     font-size: 13px;
-    letter-spacing: 4px;
-    margin-bottom: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
 }
 
 .hero h1 {
-    color: var(--violet-dark);
-    font-size: clamp(35px, 6vw, 65px);
-    font-weight: 900;
-    letter-spacing: 2px;
-    line-height: 1.2;
-    margin-bottom: 15px;
-
-    animation: textAppear 1.2s ease both;
+    font-family: var(--police-titre);
+    color: var(--violet-fonce);
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.15;
+    margin-bottom: 14px;
 }
 
 .hero h2 {
-    color: var(--bleu);
-    font-size: 24px;
+    font-family: var(--police-texte);
+    color: var(--violet);
+    font-size: 23px;
+    font-weight: 500;
     margin-bottom: 20px;
-
-    animation: textAppear 1.5s ease both;
 }
 
 .description {
-    font-size: 16px;
-    max-width: 620px;
-    margin: 0;
-
-    animation: textAppear 1.8s ease both;
+    font-size: 17px;
+    max-width: 580px;
+    color: var(--encre-douce);
 }
 
 
@@ -195,45 +198,44 @@ nav a:hover {
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
+    gap: 14px;
+    margin-top: 32px;
 }
 
 .btn-primary,
 .btn-secondary {
     display: inline-block;
 
-    padding: 13px 24px;
+    padding: 13px 26px;
     border-radius: 30px;
 
-    font-weight: bold;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 15px;
 
-    transition: all 0.35s ease;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 
 .btn-primary {
-    background: linear-gradient(
-        90deg,
-        var(--mauve),
-        var(--bleu)
-    );
+    background: var(--violet);
+    color: var(--blanc);
+    border: 2px solid var(--violet);
+}
 
-    color: white;
-
-    box-shadow: 0 5px 15px rgba(112, 37, 181, 0.2);
+.btn-primary:hover {
+    background: var(--violet-fonce);
+    border-color: var(--violet-fonce);
+    box-shadow: 0 8px 22px rgba(74, 43, 140, 0.25);
 }
 
 .btn-secondary {
-    border: 2px solid var(--violet);
-    color: var(--violet-dark);
-    background: rgba(255,255,255,0.2);
+    background: var(--blanc);
+    color: var(--violet-fonce);
+    border: 2px solid var(--lilas);
 }
 
-.btn-primary:hover,
 .btn-secondary:hover {
-    transform: translateY(-5px) scale(1.03);
-    box-shadow: 0 10px 25px rgba(112, 37, 181, 0.25);
+    border-color: var(--violet);
+    background: var(--lilas-pale);
 }
 
 
@@ -245,28 +247,20 @@ nav a:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 28px;
+    margin-top: 30px;
 }
 
 .hero-tags span {
-    background: rgba(255,255,255,0.65);
-    color: var(--violet);
+    background: var(--blanc);
+    color: var(--violet-fonce);
 
-    border: 1px solid rgba(112,37,181,0.2);
+    border: 1px solid var(--lilas);
 
-    padding: 7px 15px;
+    padding: 6px 16px;
     border-radius: 25px;
 
-    font-size: 12px;
-    font-weight: bold;
-
-    transition: 0.3s;
-}
-
-.hero-tags span:hover {
-    background: var(--violet);
-    color: white;
-    transform: translateY(-4px);
+    font-size: 13px;
+    font-weight: 500;
 }
 
 
@@ -275,11 +269,11 @@ nav a:hover {
    ================================================== */
 
 .photo-container {
-    flex: 0 0 320px;
+    flex: 0 0 330px;
     position: relative;
     text-align: center;
 
-    animation: slideFromRight 1.2s ease both;
+    animation: apparition 1.1s ease 0.15s both;
 }
 
 .photo-frame {
@@ -287,23 +281,17 @@ nav a:hover {
     height: 360px;
 
     margin: auto;
-    padding: 7px;
+    padding: 8px;
 
     position: relative;
     z-index: 2;
 
-    border-radius: 48% 48% 25px 25px;
+    border-radius: 50% 50% 28px 28px;
 
-    background: linear-gradient(
-        135deg,
-        var(--violet),
-        var(--fuchsia),
-        var(--bleu)
-    );
+    background: var(--blanc);
+    border: 2px solid var(--lilas);
 
-    box-shadow: 0 15px 40px rgba(112, 37, 181, 0.3);
-
-    animation: floating 4s ease-in-out infinite;
+    box-shadow: 0 20px 45px rgba(116, 71, 196, 0.18);
 }
 
 .profile-photo {
@@ -311,43 +299,40 @@ nav a:hover {
     height: 100%;
 
     object-fit: cover;
-
     display: block;
 
-    border-radius: 48% 48% 20px 20px;
+    border-radius: 50% 50% 22px 22px;
 }
 
-
-/* Cercle décoratif */
+/* Grande forme pâle derrière la photo */
 
 .photo-decoration {
     position: absolute;
 
-    width: 310px;
-    height: 310px;
+    width: 330px;
+    height: 330px;
 
-    border: 3px solid var(--mauve);
+    background: var(--lilas-pale);
+    border: 2px dashed var(--lilas-moyen);
     border-radius: 50%;
 
-    top: 20px;
+    top: 28px;
     left: 50%;
 
     transform: translateX(-50%);
-
-    animation: rotateDecoration 15s linear infinite;
 }
 
 .photo-caption {
-    margin-top: 25px;
+    margin-top: 26px;
 
-    color: var(--violet-dark);
-    font-weight: bold;
+    color: var(--violet-fonce);
+    font-weight: 500;
     font-size: 14px;
 }
 
 .photo-caption span {
-    color: var(--fuchsia);
-    font-size: 20px;
+    color: var(--violet);
+    font-size: 18px;
 }
 
 
@@ -356,34 +341,49 @@ nav a:hover {
    ================================================== */
 
 .section {
-    padding: 80px 10%;
+    padding: 85px 10%;
+    background: var(--blanc);
 }
 
-.alternate {
-    background: #EFE5FF;
+.section.alternate {
+    background: var(--lilas-brume);
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 45px;
+    margin-bottom: 48px;
 }
 
 .section-heading span {
-    color: var(--fuchsia);
+    color: var(--violet);
 
-    font-weight: bold;
-    font-size: 13px;
+    font-weight: 700;
+    font-size: 12px;
 
     letter-spacing: 3px;
 }
 
 .section-heading h2 {
-    color: var(--violet);
+    font-family: var(--police-titre);
+    color: var(--violet-fonce);
 
-    font-size: 32px;
-    font-weight: 800;
+    font-size: 36px;
+    font-weight: 700;
 
     margin-top: 8px;
+}
+
+.section-heading h2::after {
+    content: "";
+    display: block;
+
+    width: 56px;
+    height: 3px;
+
+    margin: 14px auto 0;
+
+    background: var(--lilas-moyen);
+    border-radius: 3px;
 }
 
 
@@ -396,31 +396,33 @@ nav a:hover {
 
     padding: 30px;
 
-    border-radius: 16px;
-    border: 1px solid #E8D5FA;
+    border-radius: 18px;
+    border: 1px solid var(--lilas);
 
     margin-bottom: 22px;
 
     box-shadow: var(--ombre);
 
-    transition: all 0.4s ease;
+    transition: box-shadow 0.3s, border-color 0.3s;
 }
 
 .card:hover {
-    transform: translateY(-6px);
-
-    box-shadow: 0 15px 35px rgba(112, 37, 181, 0.16);
+    border-color: var(--lilas-moyen);
+    box-shadow: var(--ombre-hover);
 }
 
 .card h3 {
-    color: var(--violet);
-    font-size: 21px;
-    margin-bottom: 8px;
+    font-family: var(--police-titre);
+    color: var(--violet-fonce);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
 }
 
 .card h4 {
-    color: #80609F;
-    margin-bottom: 15px;
+    color: var(--encre-douce);
+    font-weight: 500;
+    margin-bottom: 14px;
 }
 
 .card ul {
@@ -432,18 +434,35 @@ nav a:hover {
     margin-bottom: 7px;
 }
 
+.card li::marker {
+    color: var(--lilas-moyen);
+}
+
 .date {
     display: inline-block;
 
-    color: var(--fuchsia);
+    background: var(--lilas-pale);
+    color: var(--violet-fonce);
 
-    font-weight: bold;
-    margin-bottom: 10px;
+    padding: 3px 14px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 12px;
 }
 
 .presentation p,
 .objective-card p {
     margin-bottom: 15px;
+}
+
+.presentation,
+.objective-card {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 
@@ -457,23 +476,8 @@ nav a:hover {
 }
 
 .timeline-card {
-    border-left: 5px solid var(--mauve);
+    border-left: 5px solid var(--lilas-moyen);
     position: relative;
-}
-
-.timeline-card::before {
-    content: "";
-
-    width: 13px;
-    height: 13px;
-
-    background: var(--fuchsia);
-    border: 3px solid white;
-    border-radius: 50%;
-
-    position: absolute;
-    left: -9px;
-    top: 30px;
 }
 
 
@@ -481,8 +485,13 @@ nav a:hover {
    11. EXPERIENCES
    ================================================== */
 
-.experience-card {
-    border-left: 5px solid var(--bleu);
+#experiences .experience-card {
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 22px;
+
+    border-left: 5px solid var(--violet);
 }
 
 
@@ -493,50 +502,55 @@ nav a:hover {
 .skills-grid {
     display: grid;
 
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(230px, 1fr)
-    );
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 
     gap: 22px;
 }
 
 .skill-card {
-    background: white;
+    background: var(--blanc);
 
-    padding: 27px;
+    padding: 28px;
 
-    border-radius: 16px;
-
-    border: 1px solid #E8D5FA;
-    border-top: 5px solid var(--mauve);
+    border-radius: 18px;
+    border: 1px solid var(--lilas);
 
     box-shadow: var(--ombre);
 
-    transition: all 0.4s ease;
+    transition: box-shadow 0.3s, border-color 0.3s;
 }
 
 .skill-card:hover {
-    transform: translateY(-9px) scale(1.02);
-
-    border-top-color: var(--fuchsia);
-
-    box-shadow: 0 15px 30px rgba(112,37,181,0.18);
+    border-color: var(--lilas-moyen);
+    box-shadow: var(--ombre-hover);
 }
 
 .skill-icon {
-    font-size: 34px;
-    margin-bottom: 12px;
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--lilas-pale);
+    border-radius: 16px;
+
+    font-size: 28px;
+    margin-bottom: 16px;
 }
 
 .skill-card h3 {
-    color: var(--violet);
-    font-size: 19px;
+    font-family: var(--police-titre);
+    color: var(--violet-fonce);
+    font-size: 20px;
     margin-bottom: 10px;
 }
 
 .skill-card p {
-    font-size: 14px;
+    font-size: 15px;
+    color: var(--encre-douce);
+    margin-bottom: 6px;
 }
 
 
@@ -549,27 +563,18 @@ nav a:hover {
     flex-wrap: wrap;
     gap: 8px;
 
-    margin-top: 15px;
+    margin-top: 16px;
 }
 
 .tags span {
-    background: #F1E5FF;
+    background: var(--lilas-pale);
+    color: var(--violet-fonce);
 
-    color: var(--violet);
-
-    padding: 5px 12px;
-
+    padding: 5px 13px;
     border-radius: 20px;
 
     font-size: 12px;
-    font-weight: bold;
-
-    transition: 0.3s;
-}
-
-.tags span:hover {
-    background: var(--mauve);
-    color: white;
+    font-weight: 700;
 }
 
 
@@ -580,52 +585,47 @@ nav a:hover {
 .projects-grid {
     display: grid;
 
-    grid-template-columns: repeat(
-        auto-fit,
-        minmax(250px, 1fr)
-    );
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 
     gap: 22px;
 }
 
 .project-card {
-    background: white;
+    background: var(--blanc);
 
-    padding: 28px;
+    padding: 30px;
 
-    border-radius: 16px;
-
-    border: 1px solid #E8D5FA;
+    border-radius: 18px;
+    border: 1px solid var(--lilas);
 
     box-shadow: var(--ombre);
 
-    transition: all 0.4s ease;
+    transition: box-shadow 0.3s, border-color 0.3s;
 }
 
 .project-card:hover {
-    transform: translateY(-9px);
-
-    border-color: var(--fuchsia);
-
-    box-shadow: 0 15px 35px rgba(112,37,181,0.17);
+    border-color: var(--lilas-moyen);
+    box-shadow: var(--ombre-hover);
 }
 
 .project-number {
-    font-size: 35px;
+    font-family: var(--police-titre);
+    font-size: 38px;
+    font-weight: 700;
 
-    font-weight: 900;
-
-    color: var(--fuchsia);
+    color: var(--lilas-moyen);
 }
 
 .project-card h3 {
-    color: var(--violet);
-    font-size: 19px;
-    margin: 12px 0;
+    font-family: var(--police-titre);
+    color: var(--violet-fonce);
+    font-size: 20px;
+    margin: 10px 0;
 }
 
 .project-card p {
-    font-size: 14px;
+    font-size: 15px;
+    color: var(--encre-douce);
 }
 
 
@@ -634,10 +634,7 @@ nav a:hover {
    ================================================== */
 
 .objective-card {
-    max-width: 850px;
-    margin: auto;
-
-    border-left: 5px solid var(--fuchsia);
+    border-left: 5px solid var(--lilas-moyen);
 }
 
 
@@ -646,162 +643,70 @@ nav a:hover {
    ================================================== */
 
 footer {
-    background: linear-gradient(
-        110deg,
-        var(--violet-dark),
-        var(--mauve),
-        var(--bleu)
-    );
-
-    color: white;
+    background: var(--lilas-pale);
+    color: var(--violet-fonce);
 
     text-align: center;
 
-    padding: 55px 20px;
+    padding: 60px 20px 40px;
+
+    border-top: 1px solid var(--lilas);
 }
 
 footer h2 {
-    font-size: 30px;
+    font-family: var(--police-titre);
+    font-size: 32px;
     margin-bottom: 12px;
 }
 
 footer p {
-    font-size: 15px;
+    font-size: 16px;
+    color: var(--encre);
 }
 
 .footer-link {
     display: inline-block;
 
-    background: white;
+    background: var(--violet);
+    color: var(--blanc);
 
-    color: var(--violet);
-
-    padding: 12px 25px;
-
+    padding: 12px 26px;
     border-radius: 25px;
 
-    font-weight: bold;
+    font-weight: 700;
 
-    margin-top: 20px;
+    margin-top: 22px;
 
-    transition: 0.3s;
+    transition: background 0.3s;
 }
 
 .footer-link:hover {
-    background: #F0ABFC;
-
-    transform: translateY(-4px);
+    background: var(--violet-fonce);
 }
 
 .copyright {
-    margin-top: 35px;
+    margin-top: 36px;
 
     font-size: 13px;
 
-    opacity: 0.8;
+    color: var(--encre-douce);
 }
 
 
 /* ==================================================
-   17. ANIMATIONS
+   17. ANIMATION (une seule, à l'ouverture de la page)
    ================================================== */
 
-
-/* Dégradé animé */
-
-@keyframes gradientMove {
-
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-
-}
-
-
-/* Apparition depuis la gauche */
-
-@keyframes slideFromLeft {
+@keyframes apparition {
 
     from {
         opacity: 0;
-        transform: translateX(-60px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-}
-
-
-/* Apparition depuis la droite */
-
-@keyframes slideFromRight {
-
-    from {
-        opacity: 0;
-        transform: translateX(60px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-
-}
-
-
-/* Apparition progressive */
-
-@keyframes textAppear {
-
-    from {
-        opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(24px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
-    }
-
-}
-
-
-/* Photo flottante */
-
-@keyframes floating {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-
-}
-
-
-/* Cercle tournant */
-
-@keyframes rotateDecoration {
-
-    from {
-        transform: translateX(-50%) rotate(0deg);
-    }
-
-    to {
-        transform: translateX(-50%) rotate(360deg);
     }
 
 }
@@ -827,7 +732,7 @@ footer p {
         max-width: 100%;
     }
 
-    .hero .description {
+    .description {
         margin: auto;
     }
 
@@ -847,8 +752,8 @@ footer p {
     }
 
     .photo-decoration {
-        width: 260px;
-        height: 260px;
+        width: 275px;
+        height: 275px;
     }
 
     header {
@@ -862,7 +767,7 @@ footer p {
 @media screen and (max-width: 600px) {
 
     header {
-        padding: 17px 4%;
+        padding: 14px 4%;
     }
 
     .logo {
@@ -871,21 +776,17 @@ footer p {
 
     nav {
         justify-content: center;
-        gap: 5px;
+        gap: 2px;
     }
 
     nav a {
-        font-size: 11px;
-        padding: 7px 9px;
+        font-size: 12px;
+        padding: 6px 9px;
     }
 
     .hero {
         min-height: auto;
         padding: 55px 6%;
-    }
-
-    .hero h1 {
-        font-size: 35px;
     }
 
     .hero h2 {
@@ -909,7 +810,7 @@ footer p {
     }
 
     .section-heading h2 {
-        font-size: 26px;
+        font-size: 28px;
     }
 
     .card {
@@ -922,7 +823,7 @@ footer p {
     }
 
     footer h2 {
-        font-size: 25px;
+        font-size: 26px;
     }
 
 }
@@ -939,11 +840,8 @@ footer p {
     *::after {
 
         animation-duration: 0.01ms !important;
-
         animation-iteration-count: 1 !important;
-
         scroll-behavior: auto !important;
-
         transition-duration: 0.01ms !important;
 
     }
