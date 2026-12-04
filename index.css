@@ -1,19 +1,134 @@
 
-/* =========================================
-   PHOTO D'ACCUEIL ET ANIMATIONS
-========================================= */
+/* ==================================================
+   PORTFOLIO CHEKINA FOSSIE
+   THEME : VIOLET - MAUVE - FUCHSIA - BLEU
+   ================================================== */
 
-/* ACCUEIL EN DEUX COLONNES */
+
+/* ==================================================
+   1. VARIABLES DE COULEURS
+   ================================================== */
+
+:root {
+    --violet: #7025B5;
+    --mauve: #9333EA;
+    --fuchsia: #C026D3;
+    --bleu: #2457E8;
+
+    --violet-dark: #43136F;
+    --violet-light: #E9D5FF;
+
+    --fond: #F8F3FF;
+    --blanc: #FFFFFF;
+    --texte: #38264C;
+
+    --ombre: 0 10px 30px rgba(112, 37, 181, 0.12);
+}
+
+
+/* ==================================================
+   2. REGLAGES GENERAUX
+   ================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ==================================================
+   3. BARRE DE NAVIGATION
+   ================================================== */
+
+header {
+    background: linear-gradient(
+        110deg,
+        var(--violet-dark),
+        var(--mauve),
+        var(--bleu)
+    );
+
+    padding: 20px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    box-shadow: 0 4px 20px rgba(67, 19, 111, 0.2);
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+.logo:hover {
+    color: #F0ABFC;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 8px 12px;
+    border-radius: 25px;
+
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background: var(--fuchsia);
+    transform: translateY(-3px);
+}
+
+
+/* ==================================================
+   4. SECTION ACCUEIL
+   ================================================== */
 
 .hero {
-    min-height: 600px;
+    min-height: 620px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 50px;
-    padding: 80px 10%;
-    text-align: left;
-    overflow: hidden;
+    padding: 85px 10%;
 
     background: linear-gradient(
         -45deg,
@@ -24,94 +139,107 @@
     );
 
     background-size: 300% 300%;
+
     animation: gradientMove 10s ease infinite;
+
+    overflow: hidden;
 }
 
 .hero-content {
     flex: 1;
     max-width: 650px;
+
     animation: slideFromLeft 1s ease both;
 }
 
+.sous-titre {
+    color: var(--violet-dark);
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
 .hero h1 {
+    color: var(--violet-dark);
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+
     animation: textAppear 1.2s ease both;
 }
 
 .hero h2 {
+    color: var(--bleu);
+    font-size: 24px;
     margin-bottom: 20px;
+
     animation: textAppear 1.5s ease both;
 }
 
-.hero .description {
+.description {
+    font-size: 16px;
+    max-width: 620px;
     margin: 0;
+
     animation: textAppear 1.8s ease both;
 }
 
-/* CADRE DE LA PHOTO */
 
-.photo-container {
-    flex: 0 0 320px;
-    text-align: center;
-    position: relative;
-    animation: slideFromRight 1.2s ease both;
+/* ==================================================
+   5. BOUTONS DE L'ACCUEIL
+   ================================================== */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
 }
 
-.photo-frame {
-    width: 290px;
-    height: 360px;
-    margin: auto;
-    position: relative;
-    z-index: 2;
-    padding: 7px;
-    border-radius: 48% 48% 25px 25px;
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
 
-    background: linear-gradient(
-        135deg,
-        #7025B5,
-        #C026D3,
-        #2457E8
-    );
+    padding: 13px 24px;
+    border-radius: 30px;
 
-    box-shadow: 0 15px 40px rgba(112, 37, 181, 0.3);
-
-    animation: floating 4s ease-in-out infinite;
-}
-
-.profile-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 48% 48% 20px 20px;
-    display: block;
-}
-
-/* DECORATION DERRIERE LA PHOTO */
-
-.photo-decoration {
-    position: absolute;
-    width: 310px;
-    height: 310px;
-    border: 3px solid #9333EA;
-    border-radius: 50%;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: rotateDecoration 15s linear infinite;
-}
-
-.photo-caption {
-    margin-top: 25px;
-    color: #581C87;
     font-weight: bold;
     font-size: 14px;
+
+    transition: all 0.35s ease;
 }
 
-.photo-caption span {
-    color: #C026D3;
-    font-size: 20px;
+.btn-primary {
+    background: linear-gradient(
+        90deg,
+        var(--mauve),
+        var(--bleu)
+    );
+
+    color: white;
+
+    box-shadow: 0 5px 15px rgba(112, 37, 181, 0.2);
 }
 
-/* PETITES ETIQUETTES */
+.btn-secondary {
+    border: 2px solid var(--violet);
+    color: var(--violet-dark);
+    background: rgba(255,255,255,0.2);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(112, 37, 181, 0.25);
+}
+
+
+/* ==================================================
+   6. ETIQUETTES DE L'ACCUEIL
+   ================================================== */
 
 .hero-tags {
     display: flex;
@@ -122,28 +250,467 @@
 
 .hero-tags span {
     background: rgba(255,255,255,0.65);
-    color: #7025B5;
+    color: var(--violet);
+
     border: 1px solid rgba(112,37,181,0.2);
+
     padding: 7px 15px;
     border-radius: 25px;
+
     font-size: 12px;
     font-weight: bold;
+
     transition: 0.3s;
 }
 
 .hero-tags span:hover {
-    background: #9333EA;
+    background: var(--violet);
     color: white;
     transform: translateY(-4px);
 }
 
-/* =========================================
-   ANIMATIONS
-========================================= */
+
+/* ==================================================
+   7. PHOTO PROFESSIONNELLE
+   ================================================== */
+
+.photo-container {
+    flex: 0 0 320px;
+    position: relative;
+    text-align: center;
+
+    animation: slideFromRight 1.2s ease both;
+}
+
+.photo-frame {
+    width: 290px;
+    height: 360px;
+
+    margin: auto;
+    padding: 7px;
+
+    position: relative;
+    z-index: 2;
+
+    border-radius: 48% 48% 25px 25px;
+
+    background: linear-gradient(
+        135deg,
+        var(--violet),
+        var(--fuchsia),
+        var(--bleu)
+    );
+
+    box-shadow: 0 15px 40px rgba(112, 37, 181, 0.3);
+
+    animation: floating 4s ease-in-out infinite;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    border-radius: 48% 48% 20px 20px;
+}
+
+
+/* Cercle décoratif */
+
+.photo-decoration {
+    position: absolute;
+
+    width: 310px;
+    height: 310px;
+
+    border: 3px solid var(--mauve);
+    border-radius: 50%;
+
+    top: 20px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    animation: rotateDecoration 15s linear infinite;
+}
+
+.photo-caption {
+    margin-top: 25px;
+
+    color: var(--violet-dark);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.photo-caption span {
+    color: var(--fuchsia);
+    font-size: 20px;
+}
+
+
+/* ==================================================
+   8. SECTIONS GENERALES
+   ================================================== */
+
+.section {
+    padding: 80px 10%;
+}
+
+.alternate {
+    background: #EFE5FF;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: var(--fuchsia);
+
+    font-weight: bold;
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    color: var(--violet);
+
+    font-size: 32px;
+    font-weight: 800;
+
+    margin-top: 8px;
+}
+
+
+/* ==================================================
+   9. CARTES GENERALES
+   ================================================== */
+
+.card {
+    background: var(--blanc);
+
+    padding: 30px;
+
+    border-radius: 16px;
+    border: 1px solid #E8D5FA;
+
+    margin-bottom: 22px;
+
+    box-shadow: var(--ombre);
+
+    transition: all 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: 0 15px 35px rgba(112, 37, 181, 0.16);
+}
+
+.card h3 {
+    color: var(--violet);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.card h4 {
+    color: #80609F;
+    margin-bottom: 15px;
+}
+
+.card ul {
+    padding-left: 22px;
+    margin-top: 12px;
+}
+
+.card li {
+    margin-bottom: 7px;
+}
+
+.date {
+    display: inline-block;
+
+    color: var(--fuchsia);
+
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.presentation p,
+.objective-card p {
+    margin-bottom: 15px;
+}
+
+
+/* ==================================================
+   10. FORMATION
+   ================================================== */
+
+.timeline {
+    max-width: 850px;
+    margin: auto;
+}
+
+.timeline-card {
+    border-left: 5px solid var(--mauve);
+    position: relative;
+}
+
+.timeline-card::before {
+    content: "";
+
+    width: 13px;
+    height: 13px;
+
+    background: var(--fuchsia);
+    border: 3px solid white;
+    border-radius: 50%;
+
+    position: absolute;
+    left: -9px;
+    top: 30px;
+}
+
+
+/* ==================================================
+   11. EXPERIENCES
+   ================================================== */
+
+.experience-card {
+    border-left: 5px solid var(--bleu);
+}
+
+
+/* ==================================================
+   12. COMPETENCES
+   ================================================== */
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+    );
+
+    gap: 22px;
+}
+
+.skill-card {
+    background: white;
+
+    padding: 27px;
+
+    border-radius: 16px;
+
+    border: 1px solid #E8D5FA;
+    border-top: 5px solid var(--mauve);
+
+    box-shadow: var(--ombre);
+
+    transition: all 0.4s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-9px) scale(1.02);
+
+    border-top-color: var(--fuchsia);
+
+    box-shadow: 0 15px 30px rgba(112,37,181,0.18);
+}
+
+.skill-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 {
+    color: var(--violet);
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   13. ETIQUETTES TECHNIQUES
+   ================================================== */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.tags span {
+    background: #F1E5FF;
+
+    color: var(--violet);
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.tags span:hover {
+    background: var(--mauve);
+    color: white;
+}
+
+
+/* ==================================================
+   14. PROJETS
+   ================================================== */
+
+.projects-grid {
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(250px, 1fr)
+    );
+
+    gap: 22px;
+}
+
+.project-card {
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 16px;
+
+    border: 1px solid #E8D5FA;
+
+    box-shadow: var(--ombre);
+
+    transition: all 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-9px);
+
+    border-color: var(--fuchsia);
+
+    box-shadow: 0 15px 35px rgba(112,37,181,0.17);
+}
+
+.project-number {
+    font-size: 35px;
+
+    font-weight: 900;
+
+    color: var(--fuchsia);
+}
+
+.project-card h3 {
+    color: var(--violet);
+    font-size: 19px;
+    margin: 12px 0;
+}
+
+.project-card p {
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   15. PROJET PROFESSIONNEL
+   ================================================== */
+
+.objective-card {
+    max-width: 850px;
+    margin: auto;
+
+    border-left: 5px solid var(--fuchsia);
+}
+
+
+/* ==================================================
+   16. PIED DE PAGE
+   ================================================== */
+
+footer {
+    background: linear-gradient(
+        110deg,
+        var(--violet-dark),
+        var(--mauve),
+        var(--bleu)
+    );
+
+    color: white;
+
+    text-align: center;
+
+    padding: 55px 20px;
+}
+
+footer h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 15px;
+}
+
+.footer-link {
+    display: inline-block;
+
+    background: white;
+
+    color: var(--violet);
+
+    padding: 12px 25px;
+
+    border-radius: 25px;
+
+    font-weight: bold;
+
+    margin-top: 20px;
+
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    background: #F0ABFC;
+
+    transform: translateY(-4px);
+}
+
+.copyright {
+    margin-top: 35px;
+
+    font-size: 13px;
+
+    opacity: 0.8;
+}
+
+
+/* ==================================================
+   17. ANIMATIONS
+   ================================================== */
+
 
 /* Dégradé animé */
 
 @keyframes gradientMove {
+
     0% {
         background-position: 0% 50%;
     }
@@ -155,11 +722,14 @@
     100% {
         background-position: 0% 50%;
     }
+
 }
+
 
 /* Apparition depuis la gauche */
 
 @keyframes slideFromLeft {
+
     from {
         opacity: 0;
         transform: translateX(-60px);
@@ -169,11 +739,14 @@
         opacity: 1;
         transform: translateX(0);
     }
+
 }
+
 
 /* Apparition depuis la droite */
 
 @keyframes slideFromRight {
+
     from {
         opacity: 0;
         transform: translateX(60px);
@@ -183,11 +756,14 @@
         opacity: 1;
         transform: translateX(0);
     }
+
 }
 
-/* Apparition du texte */
+
+/* Apparition progressive */
 
 @keyframes textAppear {
+
     from {
         opacity: 0;
         transform: translateY(25px);
@@ -197,11 +773,14 @@
         opacity: 1;
         transform: translateY(0);
     }
+
 }
+
 
 /* Photo flottante */
 
 @keyframes floating {
+
     0%, 100% {
         transform: translateY(0);
     }
@@ -209,11 +788,14 @@
     50% {
         transform: translateY(-12px);
     }
+
 }
 
-/* Cercle décoratif */
+
+/* Cercle tournant */
 
 @keyframes rotateDecoration {
+
     from {
         transform: translateX(-50%) rotate(0deg);
     }
@@ -221,51 +803,24 @@
     to {
         transform: translateX(-50%) rotate(360deg);
     }
+
 }
 
-/* Animation des cartes au survol */
 
-.skill-card,
-.project-card,
-.card {
-    transition:
-        transform 0.4s ease,
-        box-shadow 0.4s ease,
-        border-color 0.4s ease;
-}
-
-.skill-card:hover,
-.project-card:hover,
-.card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(112,37,181,0.16);
-}
-
-/* Animation des boutons */
-
-.btn-primary,
-.btn-secondary,
-.footer-link {
-    transition: all 0.35s ease;
-}
-
-.btn-primary:hover,
-.btn-secondary:hover,
-.footer-link:hover {
-    transform: translateY(-5px) scale(1.03);
-}
-
-/* =========================================
-   VERSION TELEPHONE
-========================================= */
+/* ==================================================
+   18. RESPONSIVE TABLETTES ET TELEPHONES
+   ================================================== */
 
 @media screen and (max-width: 900px) {
 
     .hero {
         flex-direction: column-reverse;
+
         text-align: center;
+
         padding: 65px 6%;
-        gap: 35px;
+
+        gap: 40px;
     }
 
     .hero-content {
@@ -295,18 +850,108 @@
         width: 260px;
         height: 260px;
     }
+
+    header {
+        justify-content: center;
+        text-align: center;
+    }
+
 }
 
-/* Respect des préférences d'accessibilité */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        padding: 17px 4%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 5px;
+    }
+
+    nav a {
+        font-size: 11px;
+        padding: 7px 9px;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    footer h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* ==================================================
+   19. ACCESSIBILITE : REDUCTION DES ANIMATIONS
+   ================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
+
         animation-duration: 0.01ms !important;
+
         animation-iteration-count: 1 !important;
+
         scroll-behavior: auto !important;
+
         transition-duration: 0.01ms !important;
+
     }
+
 }
 
+
+/* ==================================================
+   FIN DU STYLE CSS
+   PORTFOLIO CHEKINA FOSSIE
+   ================================================== */
