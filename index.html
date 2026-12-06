@@ -1,732 +1,286 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Portfolio professionnel de Chekina Fossie, étudiante ingénieure en cybersécurité à l'ESAIP.">
-
-    <title>Chekina Fossie | Portfolio Cybersécurité</title>
-
-    <!-- LIAISON AVEC LE FICHIER CSS -->
-    <link rel="stylesheet" href="index.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Chekina Fossie, étudiante ingénieure du numérique à la recherche d'un stage en cybersécurité SOC de juin à septembre 2027.">
+  <title>Chekina Fossie — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<!-- =================================
-     BARRE DE NAVIGATION
-================================= -->
-
-<header>
-
-    <a href="#accueil" class="logo">
-        CHEKINA FOSSIE
-    </a>
-
-    <nav>
-        <a href="#accueil">Accueil</a>
-        <a href="#presentation">À propos</a>
-        <a href="#formation">Formation</a>
-        <a href="#experiences">Expériences</a>
-        <a href="#competences">Compétences</a>
-        <a href="#projets">Projets</a>
-        <a href="#engagement">Engagement</a>
-        <a href="#contact">Contact</a>
+  <header class="site-header">
+    <a class="brand" href="#accueil">CF<span>.</span></a>
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="#apropos">À propos</a>
+      <a href="#formation">Formation</a>
+      <a href="#competences">Compétences</a>
+      <a href="#experiences">Expériences</a>
+      <a href="#projets">Projets</a>
+      <a href="#engagement">Engagement</a>
+      <a href="#contact" class="nav-contact">Me contacter</a>
     </nav>
+  </header>
 
-</header>
-
-
-<!-- =================================
-     SECTION ACCUEIL
-================================= -->
-
-<section class="hero" id="accueil">
-
-    <div class="hero-content">
-
-        <p class="sous-titre">
-            BIENVENUE DANS MON UNIVERS
-        </p>
-
-        <h1>CHEKINA FOSSIE</h1>
-
-        <h2>
-            Étudiante ingénieure en cybersécurité
-        </h2>
-
-        <p class="description">
-            Passionnée par l'informatique, les réseaux et
-            la cybersécurité, je construis mon parcours
-            autour de la protection des systèmes et des
-            infrastructures informatiques.
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="#formation" class="btn-primary">
-                Découvrir mon parcours
-            </a>
-
-            <a href="#projets" class="btn-secondary">
-                Voir mes projets
-            </a>
-
+  <main>
+    <!-- 1. COUVERTURE -->
+    <section class="hero section" id="accueil">
+      <div class="hero-decoration decor-top"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Portfolio · Recherche de stage</p>
+        <h1>Chekina<br><span>Fossie</span></h1>
+        <p class="hero-role">Étudiante ingénieure du numérique<br>Orientation cybersécurité & réseaux</p>
+        <div class="availability"><span class="availability-dot"></span> Disponible de juin à septembre 2027</div>
+        <a class="button" href="#contact">Échanger avec moi <span>↗</span></a>
+      </div>
+      <div class="hero-visual">
+        <!-- Remplacez portrait.jpg par votre photo dans le dossier assets -->
+        <div class="portrait-frame">
+          <img src="assets/portrait.jpg" alt="Portrait de Chekina Fossie" onerror="this.style.display='none'; this.parentElement.classList.add('portrait-placeholder');">
+          <span class="portrait-initials">CF</span>
         </div>
+        <div class="blue-block"></div>
+        <div class="hero-caption">Curiosité · Rigueur · Engagement</div>
+      </div>
+      <div class="hero-bottom-line"></div>
+      <div class="corner-square"></div>
+    </section>
 
-        <div class="hero-tags">
-
-            <span>Cybersécurité</span>
-            <span>Python</span>
-            <span>Linux</span>
-            <span>Réseaux</span>
-
+    <!-- 2. À PROPOS -->
+    <section class="about section" id="apropos">
+      <div class="about-image image-panel">
+        <div class="abstract-tech">
+          <span>01</span><span>02</span><span>03</span>
+          <div class="terminal-lines"><i></i><i></i><i></i><i></i></div>
         </div>
-
-    </div>
-
-
-    <!-- EMPLACEMENT PHOTO PROFESSIONNELLE -->
-
-    <div class="photo-container">
-
-        <div class="photo-decoration"></div>
-
-        <div class="photo-frame">
-
-            <img
-                src="photo.jpg"
-                alt="Photo professionnelle de Chekina Fossie"
-                class="profile-photo"
-            >
-
-        </div>
-
-        <div class="photo-caption">
-            <span>✦</span>
-            Future ingénieure en cybersécurité
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     PRESENTATION
-================================= -->
-
-<section class="section" id="presentation">
-
-    <div class="section-heading">
-
-        <span>QUI SUIS-JE ?</span>
-
+      </div>
+      <div class="about-card">
+        <p class="eyebrow">Qui suis-je ?</p>
         <h2>À propos de moi</h2>
+        <p>Étudiante en cycle ingénieur à l’ESAIP, je m’intéresse particulièrement aux réseaux, à la sécurité informatique et à la gestion de projets IT. Mes expériences en développement web, sécurité applicative et environnement réseau m’ont permis de découvrir plusieurs facettes de la sécurité des systèmes d’information.</p>
+        <p>Curieuse, rigoureuse et motivée, je souhaite aujourd’hui approfondir mes compétences en cybersécurité, notamment dans un environnement SOC, et contribuer à l’analyse, au suivi et à l’amélioration de la sécurité des systèmes.</p>
+        <div class="about-tags"><span>Cybersécurité</span><span>Réseaux</span><span>Gestion de projet IT</span></div>
+      </div>
+      <div class="section-rule"></div>
+    </section>
 
-    </div>
-
-    <div class="card presentation">
-
-        <p>
-            Je suis Chekina Fossie, étudiante en cycle
-            ingénieur en cybersécurité à l'ESAIP, à Angers.
-            Mon parcours en génie informatique m'a permis
-            d'acquérir des connaissances en programmation,
-            systèmes, réseaux et sécurité informatique.
-        </p>
-
-        <p>
-            À travers mes formations, mes stages et mes projets,
-            je développe progressivement mes compétences
-            dans la sécurisation des applications et des
-            infrastructures informatiques.
-        </p>
-
-        <p>
-            Curieuse, rigoureuse et motivée, je souhaite
-            continuer à apprendre et à relever de nouveaux
-            défis dans le domaine de la cybersécurité.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     FORMATION
-================================= -->
-
-<section class="section alternate" id="formation">
-
-    <div class="section-heading">
-
-        <span>MON PARCOURS</span>
-
+    <!-- 3. FORMATION -->
+    <section class="education section" id="formation">
+      <div class="education-photo">
+        <div class="photo-note">Apprendre<br>et construire</div>
+      </div>
+      <div class="education-content">
+        <p class="eyebrow">Mon parcours</p>
         <h2>Formation</h2>
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-heading"><strong>2025 – 2028</strong><span>Cycle ingénieur</span></div>
+          <h3>ESAIP — Angers, France</h3>
+          <p>Formation d’ingénieure du numérique : réseaux informatiques et protocoles, développement web et sécurité informatique, programmation orientée objet et gestion de projet informatique.</p>
+        </article>
+        <article class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-heading"><strong>2022 – 2025</strong><span>Génie informatique</span></div>
+          <h3>UPAC — Yaoundé, Cameroun</h3>
+          <p>Études en génie informatique avec des enseignements en bases de données, sécurité informatique et architecture des systèmes informatiques.</p>
+        </article>
+      </div>
+      <div class="section-rule"></div>
+    </section>
 
-    </div>
-
-    <div class="timeline">
-
-        <div class="card timeline-card">
-
-            <span class="date">
-                2025 – 2028
-            </span>
-
-            <h3>
-                Cycle ingénieur en cybersécurité
-            </h3>
-
-            <h4>
-                ESAIP – Angers, France
-            </h4>
-
-            <ul>
-                <li>Réseaux informatiques et protocoles</li>
-                <li>Développement web et sécurité informatique</li>
-                <li>Programmation orientée objet</li>
-                <li>Gestion de projet informatique</li>
-            </ul>
-
-        </div>
-
-
-        <div class="card timeline-card">
-
-            <span class="date">
-                2022 – 2025
-            </span>
-
-            <h3>
-                Génie informatique
-            </h3>
-
-            <h4>
-                UPAC – Yaoundé, Cameroun
-            </h4>
-
-            <ul>
-                <li>Bases de données</li>
-                <li>Sécurité informatique</li>
-                <li>Architecture des systèmes informatiques</li>
-            </ul>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     EXPERIENCES PROFESSIONNELLES
-================================= -->
-
-<section class="section" id="experiences">
-
-    <div class="section-heading">
-
-        <span>MON PARCOURS PROFESSIONNEL</span>
-
-        <h2>Expériences professionnelles</h2>
-
-    </div>
-
-
-    <div class="card experience-card">
-
-        <span class="date">
-            Juin 2025 – Août 2025
-        </span>
-
-        <h3>
-            Développeuse web et sécurité – Stage
-        </h3>
-
-        <h4>
-            ALSHADOWS Technologies – Yaoundé, Cameroun
-        </h4>
-
-        <ul>
-
-            <li>
-                Participation à la mise en place de stratégies
-                de sécurité applicative.
-            </li>
-
-            <li>
-                Suivi de la sécurité de l'application.
-            </li>
-
-            <li>
-                Implémentation de mécanismes de sécurité :
-                chiffrement AES-256 et hachage.
-            </li>
-
-            <li>
-                Intégration biométrique avec Python.
-            </li>
-
-            <li>
-                Gestion du projet selon la méthodologie Scrum :
-                sprints, réunions et suivi des tâches.
-            </li>
-
-        </ul>
-
-    </div>
-
-
-    <div class="card experience-card">
-
-        <span class="date">
-            Juillet 2024 – Septembre 2024
-        </span>
-
-        <h3>
-            Sécurité réseau et IoT – Stage
-        </h3>
-
-        <h4>
-            AFEC Cameroun – Yaoundé
-        </h4>
-
-        <ul>
-
-            <li>
-                Contribution à la sécurisation et à la disponibilité
-                des infrastructures réseau.
-            </li>
-
-            <li>
-                Application des politiques de sécurité
-                sur les environnements réseau.
-            </li>
-
-            <li>
-                Participation à des projets IoT avec intégration
-                des contraintes de sécurité.
-            </li>
-
-        </ul>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     COMPETENCES
-================================= -->
-
-<section class="section alternate" id="competences">
-
-    <div class="section-heading">
-
-        <span>MON SAVOIR-FAIRE</span>
-
-        <h2>Compétences techniques</h2>
-
-    </div>
-
-
-    <div class="skills-grid">
-
-
-        <div class="skill-card">
-
-            <div class="skill-icon">🔐</div>
-
+    <!-- 4. COMPÉTENCES -->
+    <section class="skills section" id="competences">
+      <div class="skills-side">
+        <div class="skills-orbit"><span>IT</span><b>SECURITY</b><i>NETWORK</i></div>
+      </div>
+      <div class="skills-content">
+        <p class="eyebrow">Mon savoir-faire</p>
+        <h2>Compétences</h2>
+        <p class="section-intro">Des bases techniques en cybersécurité, systèmes et réseaux, complétées par des compétences en scripting et en gestion de projet.</p>
+        <div class="skill-groups">
+          <div class="skill-group">
             <h3>Cybersécurité</h3>
-
-            <p>
-                Politiques de sécurité, analyse de vulnérabilités,
-                identification de failles d'authentification,
-                analyse des incidents et rédaction de rapports.
-            </p>
-
-            <div class="tags">
-                <span>Wazuh</span>
-                <span>Snort</span>
-                <span>MITRE ATT&CK</span>
-                <span>TryHackMe</span>
-            </div>
-
+            <p>Analyse de vulnérabilités, identification de failles d’authentification, gestion et analyse d’incidents, politiques de sécurité, veille (CERT-FR, The Hacker News).</p>
+            <div class="skill-tags"><span>Wazuh</span><span>Snort</span><span>Wireshark</span><span>MITRE ATT&amp;CK</span><span>TryHackMe</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Systèmes & réseaux</h3>
+            <p>Linux / Debian, administration serveur, scripting Bash, Windows, configuration réseau et gestion des utilisateurs.</p>
+            <div class="skill-tags"><span>TCP/IP</span><span>VLAN</span><span>Routing</span><span>Switching</span><span>DHCP</span><span>DNS</span><span>Firewall (notions)</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Développement & méthodes</h3>
+            <p>Programmation Python et Bash, développement Java / XML, bases de données et méthodologie Scrum.</p>
+            <div class="skill-tags"><span>Python</span><span>Bash</span><span>Java</span><span>SQL</span><span>Scrum</span></div>
+          </div>
         </div>
-
-
-        <div class="skill-card">
-
-            <div class="skill-icon">💻</div>
-
-            <h3>Systèmes informatiques</h3>
-
-            <p>
-                Administration serveur, configuration réseau,
-                gestion des utilisateurs et scripting.
-            </p>
-
-            <div class="tags">
-                <span>Linux</span>
-                <span>Debian</span>
-                <span>Windows</span>
-                <span>Bash</span>
-            </div>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <div class="skill-icon">🌐</div>
-
-            <h3>Réseaux</h3>
-
-            <p>
-                Connaissances en protocoles et infrastructures
-                réseau, communication et analyse de trafic.
-            </p>
-
-            <div class="tags">
-                <span>TCP/IP</span>
-                <span>VLAN</span>
-                <span>DHCP</span>
-                <span>DNS</span>
-                <span>Wireshark</span>
-            </div>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <div class="skill-icon">⌨️</div>
-
-            <h3>Programmation</h3>
-
-            <p>
-                Développement de scripts et automatisation
-                de certaines tâches informatiques.
-            </p>
-
-            <div class="tags">
-                <span>Python</span>
-                <span>Bash</span>
-            </div>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <div class="skill-icon">📊</div>
-
-            <h3>Gestion de projet</h3>
-
-            <p>
-                Organisation, travail en équipe, suivi
-                des tâches et gestion de projets.
-            </p>
-
-            <div class="tags">
-                <span>Scrum</span>
-                <span>Agile</span>
-            </div>
-
-        </div>
-
-
-        <div class="skill-card">
-
-            <div class="skill-icon">🤝</div>
-
-            <h3>Qualités personnelles</h3>
-
-            <p>
-                Rigueur, organisation, curiosité technologique,
-                esprit d'équipe et aisance rédactionnelle et orale.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     PROJETS ACADEMIQUES
-================================= -->
-
-<section class="section" id="projets">
-
-    <div class="section-heading">
-
-        <span>MES RÉALISATIONS</span>
-
-        <h2>Projets académiques</h2>
-
-    </div>
-
-
-    <div class="projects-grid">
-
-
-        <div class="project-card">
-
-            <span class="project-number">
-                01
-            </span>
-
-            <h3>
-                Administration Linux sous Debian
-            </h3>
-
-            <p>
-                Déploiement d'un environnement multi-sites,
-                gestion des services réseau et documentation
-                des configurations.
-            </p>
-
-            <div class="tags">
-                <span>Linux</span>
-                <span>Debian</span>
-                <span>Réseaux</span>
-            </div>
-
-        </div>
-
-
-        <div class="project-card">
-
-            <span class="project-number">
-                02
-            </span>
-
-            <h3>
-                Application de gestion hospitalière
-            </h3>
-
-            <p>
-                Développement d'une solution intégrant
-                un système d'identification biométrique
-                avec un capteur d'empreinte digitale via Python.
-            </p>
-
-            <div class="tags">
-                <span>Python</span>
-                <span>Biométrie</span>
-            </div>
-
-        </div>
-
-
-        <div class="project-card">
-
-            <span class="project-number">
-                03
-            </span>
-
-            <h3>
-                Analyse de vulnérabilités réseau
-            </h3>
-
-            <p>
-                Analyse de vulnérabilités réseau et identification
-                de failles d'authentification par capture et
-                analyse du trafic avec Wireshark.
-            </p>
-
-            <div class="tags">
-                <span>Wireshark</span>
-                <span>Cybersécurité</span>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     ENGAGEMENT ASSOCIATIF
-================================= -->
-
-<section class="section alternate" id="engagement">
-
-    <div class="section-heading">
-
-        <span>MES ENGAGEMENTS</span>
-
+        <div class="soft-skills"><strong>Qualités :</strong> Rigueur · Organisation · Curiosité technologique · Esprit d’équipe · Aisance rédactionnelle et orale</div>
+      </div>
+      <div class="section-rule"></div>
+    </section>
+
+    <!-- 5. EXPÉRIENCES -->
+    <section class="experience section" id="experiences">
+      <div class="experience-label"><span>Expériences</span></div>
+      <div class="experience-card">
+        <p class="eyebrow">Mise en pratique</p>
+        <article class="experience-item">
+          <div class="experience-meta"><h3>Développeuse web & sécurité <small>Stage</small></h3><time>Juin 2025 – Août 2025</time></div>
+          <h4>ALSHADOWS Technologies · Yaoundé, Cameroun</h4>
+          <ul>
+            <li>Participation à la mise en place de stratégies de sécurité applicative et au suivi de l’application.</li>
+            <li>Implémentation de mécanismes de sécurité : chiffrement AES-256, hachage et intégration biométrique via Python.</li>
+            <li>Suivi du projet selon la méthodologie Scrum : sprints, réunions d’équipe et suivi des tâches.</li>
+          </ul>
+        </article>
+        <article class="experience-item">
+          <div class="experience-meta"><h3>Sécurité réseau & IoT <small>Stage</small></h3><time>Juil. 2024 – Sept. 2024</time></div>
+          <h4>AFEC Cameroun · Yaoundé</h4>
+          <ul>
+            <li>Contribution à la sécurisation et à la disponibilité des infrastructures réseau.</li>
+            <li>Application des politiques de sécurité sur les environnements réseau.</li>
+            <li>Participation à des projets IoT avec intégration des contraintes de sécurité.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="experience-accent"></div>
+      <div class="section-rule"></div>
+    </section>
+
+    <!-- 6. PROJETS -->
+    <section class="projects section" id="projets">
+      <p class="eyebrow">Conception & réalisation</p>
+      <h2>Projets académiques</h2>
+      <p class="section-intro">Quelques travaux qui illustrent mon intérêt pour les systèmes, le développement et la sécurité.</p>
+      <div class="project-grid">
+        <article class="project-card project-blue">
+          <span class="project-number">01</span><div class="project-icon">⌘</div>
+          <h3>Administration Linux sous Debian</h3>
+          <p>Déploiement d’un environnement multi-sites avec gestion des services réseau et documentation des configurations.</p>
+          <span class="project-type">Systèmes · Réseaux</span>
+        </article>
+        <article class="project-card project-beige">
+          <span class="project-number">02</span><div class="project-icon">⌁</div>
+          <h3>Application de gestion hospitalière</h3>
+          <p>Développement d’une solution intégrant la configuration d’un capteur d’empreinte digitale via Python.</p>
+          <span class="project-type">Python · Biométrie</span>
+        </article>
+        <article class="project-card project-white">
+          <span class="project-number">03</span><div class="project-icon">⌕</div>
+          <h3>Analyse de vulnérabilités réseau</h3>
+          <p>Identification de failles d’authentification à partir de la capture et de l’analyse de trafic avec Wireshark.</p>
+          <span class="project-type">Cybersécurité · Wireshark</span>
+        </article>
+        <article class="project-card project-rust">
+          <span class="project-number">04</span><div class="project-icon">▣</div>
+          <h3>Application Android « Myday »</h3>
+          <p>Création d’une application mobile en Java / XML avec SQLite, Firebase Authentication, reconnaissance vocale et notifications.</p>
+          <span class="project-type">Android · Java · Firebase</span>
+        </article>
+      </div>
+      <div class="section-rule"></div>
+    </section>
+
+    <!-- 7. ENGAGEMENT ASSOCIATIF -->
+    <section class="engagement section" id="engagement">
+      <div class="engagement-heading">
+        <p class="eyebrow">Au-delà des études</p>
         <h2>Engagement associatif</h2>
+        <p>Un engagement bénévole de 35 heures réalisé en 2025–2026 dans deux associations à Angers, dans le cadre de mon livret d’engagement personnel à l’ESAIP.</p>
+        <div class="hours"><strong>35</strong><span>heures de bénévolat<br>au total</span></div>
+      </div>
+      <div class="association-list">
+        <article class="association-card">
+          <div class="association-top"><span class="association-symbol">S</span><span class="hours-pill">10 heures</span></div>
+          <h3>SAFE ESAIP Angers</h3>
+          <p class="association-role">Membre du pôle événementiel</p>
+          <ul>
+            <li>Participation à Octobre Rose et préparation du matériel de sensibilisation.</li>
+            <li>Contribution aux actions de prévention du Mois sans tabac.</li>
+            <li>Participation aux réunions et à la vente des galettes des rois.</li>
+            <li>Accueil des visiteurs lors des journées portes ouvertes.</li>
+          </ul>
+          <p class="association-foot">Santé · Prévention · Organisation d’événements</p>
+        </article>
+        <article class="association-card">
+          <div class="association-top"><span class="association-symbol">P</span><span class="hours-pill">25 heures</span></div>
+          <h3>Association Philodome</h3>
+          <p class="association-role">Bénévole · Angers · 27 au 31 janvier 2026</p>
+          <ul>
+            <li>Réception et tri des objets apportés par les donateurs.</li>
+            <li>Nettoyage et préparation des articles avant leur mise en vente.</li>
+            <li>Classement et organisation de l’espace de vente.</li>
+            <li>Accueil et orientation des visiteurs et clients.</li>
+          </ul>
+          <p class="association-foot">Solidarité · Réemploi · Économie circulaire</p>
+        </article>
+      </div>
+      <div class="engagement-skills">
+        <span>Travail en équipe</span><span>Communication</span><span>Organisation</span><span>Adaptation</span><span>Persévérance</span><span>Responsabilité</span><span>Prise d’initiative</span>
+      </div>
+      <p class="engagement-note">Ces expériences ont renforcé ma capacité à collaborer avec différents publics, à gérer plusieurs tâches et à rester impliquée dans des environnements variés. Des qualités utiles dans les métiers des réseaux et de la cybersécurité.</p>
+      <div class="section-rule"></div>
+    </section>
 
-    </div>
+    <!-- 8. ATOUTS -->
+    <section class="strengths section" id="atouts">
+      <p class="eyebrow">Ma contribution</p>
+      <h2>Ce que je peux apporter</h2>
+      <div class="strength-grid">
+        <article><span>01</span><h3>Une approche rigoureuse</h3><p>Le souci de comprendre, documenter et appliquer les consignes avec méthode.</p></article>
+        <article><span>02</span><h3>Une vraie curiosité technique</h3><p>Une pratique et une veille régulières pour continuer à progresser en cybersécurité.</p></article>
+        <article><span>03</span><h3>Un esprit collectif</h3><p>Des expériences en équipe, en stage et en association, avec le sens de l’écoute et du service.</p></article>
+      </div>
+      <div class="languages-interests">
+        <div><h3>Langues</h3><p>Français : langue maternelle<br>Anglais : niveau B2</p></div>
+        <div><h3>Centres d’intérêt</h3><p>Lecture · Sport · Musique · Voyages</p></div>
+      </div>
+      <div class="section-rule"></div>
+    </section>
 
-
-    <div class="card">
-
-        <span class="date">
-            Janvier 2026
-        </span>
-
-        <h3>
-            Bénévole – Association PHILODOME
-        </h3>
-
-        <h4>
-            Angers, France
-        </h4>
-
-        <ul>
-
-            <li>
-                Collecte, tri et sélection des articles
-                donnés par des particuliers.
-            </li>
-
-            <li>
-                Nettoyage, préparation et mise en rayon
-                des produits.
-            </li>
-
-            <li>
-                Participation à l'organisation
-                de l'espace de vente.
-            </li>
-
-            <li>
-                Travail en équipe.
-            </li>
-
-        </ul>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     PROJET PROFESSIONNEL
-================================= -->
-
-<section class="section" id="objectif">
-
-    <div class="section-heading">
-
-        <span>MON AMBITION</span>
-
-        <h2>Projet professionnel</h2>
-
-    </div>
-
-
-    <div class="card objective-card">
-
-        <p>
-            Mon objectif est de poursuivre mon évolution
-            dans le domaine de la cybersécurité,
-            particulièrement dans la sécurité des
-            infrastructures et des réseaux informatiques.
-        </p>
-
-        <p>
-            Je souhaite approfondir mes connaissances
-            en analyse de vulnérabilités, détection des incidents,
-            application des politiques de sécurité et suivi
-            des plans de remédiation.
-        </p>
-
-        <p>
-            À travers ma formation et mes expériences,
-            je souhaite devenir une professionnelle capable
-            de contribuer à la protection des systèmes
-            d'information.
-        </p>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     LANGUES ET CENTRES D'INTERET
-================================= -->
-
-<section class="section alternate" id="informations">
-
-    <div class="section-heading">
-
-        <span>UN PEU PLUS SUR MOI</span>
-
-        <h2>Langues et centres d'intérêt</h2>
-
-    </div>
-
-
-    <div class="skills-grid">
-
-        <div class="skill-card">
-
-            <div class="skill-icon">🌍</div>
-
-            <h3>Langues</h3>
-
-            <p>Français : langue maternelle</p>
-
-            <p>Anglais : niveau B2</p>
-
+    <!-- 9. CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="contact-art"><div class="contact-monogram">CF</div><span>À bientôt</span></div>
+      <div class="contact-content">
+        <p class="eyebrow">Construisons la suite ensemble</p>
+        <h2>Contact</h2>
+        <p>Je suis à la recherche d’un stage en cybersécurité SOC de juin à septembre 2027. N’hésitez pas à me contacter pour échanger sur une opportunité ou sur mon parcours.</p>
+        <div class="contact-list">
+          <a href="mailto:fossiechekina@gmail.com"><b>E</b><span>fossiechekina@gmail.com</span></a>
+          <a href="tel:+33758997547"><b>T</b><span>07 58 99 75 47</span></a>
+          <a href="https://www.linkedin.com/in/fossie-chekina" target="_blank" rel="noopener"><b>in</b><span>linkedin.com/in/fossie-chekina</span></a>
+          <div><b>M</b><span>Mobilité : Lyon, Paris et Île-de-France</span></div>
         </div>
+        <a class="button" href="mailto:fossiechekina@gmail.com?subject=Opportunit%C3%A9%20de%20stage">M’écrire <span>↗</span></a>
+      </div>
+      <div class="section-rule"></div>
+    </section>
 
+    <!-- 10. FIN -->
+    <section class="thank-you section">
+      <div class="thank-decoration"></div>
+      <p class="eyebrow">Chekina Fossie · Portfolio</p>
+      <h2>Merci<br><span>pour votre attention.</span></h2>
+      <a href="#accueil">Revenir en haut ↑</a>
+      <div class="thank-blue"></div>
+    </section>
+  </main>
 
-        <div class="skill-card">
-
-            <div class="skill-icon">✨</div>
-
-            <h3>Centres d'intérêt</h3>
-
-            <p>
-                Lecture, sport, musique et voyages.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =================================
-     CONTACT ET PIED DE PAGE
-================================= -->
-
-<footer id="contact">
-
-    <h2>Restons en contact</h2>
-
-    <p>
-        Vous souhaitez échanger avec moi
-        sur mon parcours et mes compétences ?
-    </p>
-
-    <a href="#accueil" class="footer-link">
-        Retour en haut ↑
-    </a>
-
-    <p class="copyright">
-        © 2026 Chekina Fossie – Portfolio professionnel
-    </p>
-
-</footer>
-
-
+  <footer><span>© 2026 Chekina Fossie</span><span>Portfolio — Recherche de stage 2027</span></footer>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.navigation');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
 </body>
-
 </html>
