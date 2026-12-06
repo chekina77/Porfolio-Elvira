@@ -286,13 +286,17 @@
     <div class="cv-popup-content">
       <button class="cv-close" type="button" onclick="fermerCV()" aria-label="Fermer la fenêtre du CV">×</button>
       <h2 id="cvPopupTitle">Mon CV</h2>
-      <iframe src="https://raw.githubusercontent.com/chekina77/Porfolio-Elvira/main/CV%20Stage%20%20CHEKINA.pdf" title="CV de Chekina Fossie"></iframe>
+      <iframe id="cvFrame" src="about:blank" title="CV de Chekina Fossie" loading="lazy"></iframe>
     </div>
   </div>
 
   <script>
     function ouvrirCV(){
       const popup=document.getElementById('cvPopup');
+      const frame = document.getElementById('cvFrame');
+      if (frame.getAttribute('src') === 'about:blank') {
+        frame.setAttribute('src', './CV%20Stage%20%20CHEKINA.pdf');
+      }
       popup.classList.add('is-open');
       popup.setAttribute('aria-hidden','false');
       document.body.classList.add('cv-modal-open');
