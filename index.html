@@ -9,6 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
+  <style>
+    .cv-popup{display:none;position:fixed;inset:0;z-index:9999;padding:20px;background:rgba(8,18,38,.82);align-items:center;justify-content:center}
+    .cv-popup.is-open{display:flex}
+    .cv-popup-content{position:relative;display:flex;flex-direction:column;width:min(100%,950px);height:min(92vh,900px);padding:24px;background:#fff;border-radius:14px;box-shadow:0 20px 70px rgba(0,0,0,.3)}
+    .cv-popup-content h2{margin:0 48px 16px 0}
+    .cv-popup-content iframe{flex:1;width:100%;min-height:0;border:0;background:#f3f4f6}
+    .cv-close{position:absolute;top:14px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#eef1f5;color:#17243b;font-size:24px;cursor:pointer}
+    body.cv-modal-open{overflow:hidden}
+    @media(max-width:600px){.cv-popup{padding:8px}.cv-popup-content{height:96vh;padding:16px;border-radius:10px}}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -33,15 +43,11 @@
         <h1>Chekina<br><span>Fossie</span></h1>
         <p class="hero-role">Étudiante ingénieure du numérique<br>Orientation cybersécurité & réseaux</p>
         <div class="availability"><span class="availability-dot"></span> Disponible de juin à septembre 2027</div>
-<a class="button"
-   href="https://github.com/chekina77/Porfolio-Elvira/blob/main/CV%20Stage%20%20CHEKINA.pdf"
-   target="_blank"
-   rel="noopener noreferrer">
+<button class="button" type="button" onclick="ouvrirCV()">
     Voir mon CV <span>↗</span>
-</a>
+</button>
 </div>
 <div class="hero-visual">
-      <div class="hero-visual">
         <!-- Remplacez portrait.jpg par votre photo dans le dossier assets -->
         <div class="portrait-frame">
           <img src="photo.jpeg" alt="Portrait de Chekina Fossie" onerror="this.style.display='none'; this.parentElement.classList.add('portrait-placeholder');">
@@ -274,7 +280,37 @@
     </section>
   </main>
 
-  <footer><span>© 2026 Chekina Fossie</span>
+  <footer><span>© 2026 Chekina Fossie</span></footer>
+
+  <div class="cv-popup" id="cvPopup" role="dialog" aria-modal="true" aria-labelledby="cvPopupTitle" aria-hidden="true">
+    <div class="cv-popup-content">
+      <button class="cv-close" type="button" onclick="fermerCV()" aria-label="Fermer la fenêtre du CV">×</button>
+      <h2 id="cvPopupTitle">Mon CV</h2>
+      <iframe src="https://raw.githubusercontent.com/chekina77/Porfolio-Elvira/main/CV%20Stage%20%20CHEKINA.pdf" title="CV de Chekina Fossie"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function ouvrirCV(){
+      const popup=document.getElementById('cvPopup');
+      popup.classList.add('is-open');
+      popup.setAttribute('aria-hidden','false');
+      document.body.classList.add('cv-modal-open');
+    }
+    function fermerCV(){
+      const popup=document.getElementById('cvPopup');
+      popup.classList.remove('is-open');
+      popup.setAttribute('aria-hidden','true');
+      document.body.classList.remove('cv-modal-open');
+    }
+    document.getElementById('cvPopup').addEventListener('click',function(event){
+      if(event.target===this) fermerCV();
+    });
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape') fermerCV();
+    });
+  </script>
+
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.navigation');
